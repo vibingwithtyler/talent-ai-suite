@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap');
+@import "tailwindcss";
+
+:root {
+  --color-bg:            #111111;
+  --color-surface:       #1a1a1a;
+  --color-surface-alt:   #242424;
+  --color-border:        #2a2a2a;
+  --color-border-subtle: #1f1f1f;
+  --color-accent:        #E50914;
+  --color-accent-soft:   #ff4d4d;
+  --color-text-primary:  #ffffff;
+  --color-text-secondary:#a3a3a3;
+  --color-text-tertiary: #555555;
+  --color-success:       #22c55e;
+  --color-warning:       #f59e0b;
+  --color-danger:        #ef4444;
+  --color-info:          #3b82f6;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  height: 100vh;
+  overflow: hidden;
+}
+
+h1, h2, h3 {
+  font-family: 'DM Serif Display', serif;
+  margin: 0;
+}
+
+p { margin: 0; }
+
+input, textarea, select {
+  transition: border-color 200ms ease-out;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+  border-color: var(--color-accent) !important;
+}
+
+@keyframes pulse-border {
+  0%, 100% { border-color: var(--color-border); }
+  50%       { border-color: var(--color-accent); }
+}
+
+.loading-card {
+  animation: pulse-border 1.5s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--color-border);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
